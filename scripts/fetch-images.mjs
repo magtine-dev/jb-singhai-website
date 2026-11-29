@@ -26,9 +26,12 @@ for (const [name, id] of photos) {
   try { await access(file); console.log(`skip  ${name}.jpg (already there)`); continue; } catch {}
   const url = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (site asset download)' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36', Accept: 'image/jpeg' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    await writeFile(file, Buffer.from(await res.arrayBuffer()));
+    const type = res.headers.get('content-type') || '';
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!type.startsWith('image/') || buf.length < 10000) throw new Error(`not an image (${type}, ${buf.length} bytes)`);
+    await writeFile(file, buf);
     console.log(`saved ${name}.jpg`);
   } catch (e) { failed++; console.error(`FAILED ${name}.jpg — ${e.message}`); }
 }
