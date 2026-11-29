@@ -1,0 +1,37 @@
+# Downloads the website photos into assets/img/photos and commits them,
+# so the site never depends on external image links.
+# Runs when this file or the download script changes, or manually from the Actions tab.
+name: Fetch website photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/fetch-images.mjs
+      - .github/workflows/fetch-images.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download photos
+        run: node scripts/fetch-images.mjs
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898183+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/photos
+          if git diff --cached --quiet; then
+            echo "No new photos to commit."
+          else
+            git commit -m "Add website photos to assets/img/photos"
+            git push
+          fi
