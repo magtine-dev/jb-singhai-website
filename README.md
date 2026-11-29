@@ -1,6 +1,7 @@
 # JB Singhai Nig. Limited — website
 
 Static website for JB Singhai Nig. Limited (RC 973528), Block No 2 Gabe Street, Wuse Zone 2, Abuja.
+Tel 0803 495 4499, 0808 494 0008, jbsinghailtd@gmail.com
 Plain HTML, CSS and JavaScript — no build step, no framework.
 
 ## Folder structure
@@ -23,38 +24,25 @@ scripts/
   fetch-images.mjs    Downloads the photos into assets/img/photos
 ```
 
-## 0. Image files
+## Images
 
-Logos, favicons and the share image live in `assets/img/logo/`, `assets/img/og-image.jpg` and `favicon.ico`.
-If they are missing from the repo, upload them on GitHub with **Add file → Upload files** (drag the folders in so the paths stay the same).
+- `assets/img/photos/` holds all website photos (stored in the repo, no external links). See `CREDITS.md`.
+- `assets/img/logo/` holds the logo and favicon. SVG versions are served automatically if a PNG is missing (see `vercel.json`).
+- To re-download the photos, run `node scripts/fetch-images.mjs`, or run the **Fetch website photos** workflow from the GitHub Actions tab.
 
-## 1. Download the photos (once)
-
-From this folder, with Node.js 18+ installed:
-
-```
-node scripts/fetch-images.mjs
-```
-
-This saves 11 photos into `assets/img/photos/`. Commit them with the rest of the site.
-(Until you do, the site loads the same photos directly from Pexels, so nothing looks broken.)
-
-## 2. Preview locally
+## Preview locally
 
 Open `index.html` in a browser, or run `npx serve .` and visit http://localhost:3000.
 
-## 3. Work on it locally
+## Work on it locally
 
 ```
 git clone https://github.com/magtine-dev/jb-singhai-website.git
 cd jb-singhai-website
-node scripts/fetch-images.mjs
-git add assets/img/photos
-git commit -m "Add website photos"
-git push
+npx serve .
 ```
 
-## 4. Host on Vercel
+## Host on Vercel
 
 1. In Vercel, choose **Add New → Project** and import the GitHub repo.
 2. Framework preset: **Other**. Leave the build command and output directory empty.
@@ -70,10 +58,9 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xxxxxxx';
 const NEWSLETTER_ENDPOINT = 'https://formspree.io/f/yyyyyyy';
 ```
 
-Until then, the forms tell visitors to contact the office instead of pretending to send.
+Until then, the contact form opens the visitor's email app with their enquiry addressed to jbsinghailtd@gmail.com.
 
 ## Still to add
 
-- Company phone number and email (top bar, contact section, footer, Privacy Policy).
 - Social media links, if any.
 - Real client testimonials, if you want a testimonials section.
